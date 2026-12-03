@@ -33,7 +33,7 @@ for alpha in alphas:
         # we do + because alpga and beta are new params
         env["OVERRIDES"] = (f"+train.alpha={alpha} " f"+train.beta={beta} " f"train.weight_decay=0 "
                             f"model.encoder_lr=1e-5 " f"model.readout_lr=1e-3 " f"model.freeze_encoder=false "
-                            f"readout.type=mlp " f"readout.hidden=512 " f"readout.layers=3 "
+                            f"readout.type=mlp " f"readout.hidden_dim=512 " f"readout.num_layers=3 "
                             f"readout.dropout=0.1 " f"train.batch_size={batch_size} " f"train.epochs=15 "
                             f"hydra.run.dir={run_dir}")
 
