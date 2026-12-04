@@ -26,6 +26,7 @@ class MolJEPAModel(nn.Module):
         self.cfg = cfg
 
         self.encoder = AutoModel.from_pretrained("Flogrammer/Mol-JEPA", trust_remote_code=True)
+        self.encoder = self.encoder.to(device) # added because not sure if encoder into gpu
         self.encoder._set_gradient_checkpointing(not cfg.freeze_encoder)
         self.encoder.requires_grad_(not cfg.freeze_encoder)
         #self.readout = build_readout(readout, 512, n_targets).to(self.encoder.device)
